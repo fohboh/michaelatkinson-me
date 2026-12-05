@@ -430,6 +430,14 @@ a.cell:hover .cell__go{color:var(--accent)}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+.advisory-form{margin-top:clamp(40px,6vw,72px);padding:clamp(20px,4vw,40px);border:1px solid var(--line);scroll-margin-top:90px}
+.advisory-form__fields{display:grid;gap:18px;margin-top:24px}
+@media(min-width:650px){.advisory-form__fields{grid-template-columns:1fr 1fr}.advisory-form__wide{grid-column:1/-1}}
+.advisory-form label{display:grid;gap:7px;font-weight:500}
+.advisory-form :is(input,select,textarea){width:100%;padding:11px 13px;min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);font:inherit}
+.advisory-form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.advisory-form textarea{resize:vertical}
+.advisory-form__status{margin:10px 0 0;min-height:1.5em}
 </style>
 </head>
 <body>
@@ -799,7 +807,7 @@ a.cell:hover .cell__go{color:var(--accent)}
   <h2 style="margin-bottom:16px">Executive AI Strategy Session</h2>
   <p>Bring one decision your leadership team needs to make. Which AI initiative should you fund first? Is the business ready to let AI approve refunds? Michael leads a focused working session with the executives responsible for the decision.</p>
   <p>You’ll get a one-page decision memo: his recommendation, what needs to be verified, and who should own the next step. No audit, implementation, or commitment to a longer engagement.</p>
-  <div class="btns"><a class="btn" href="mailto:mla@bailiwickventures.com?subject=Executive%20AI%20Strategy%20Session">Request a strategy session</a></div>
+  <div class="btns"><a class="btn" href="#/advisory#executive-inquiry" data-advisory-service="Executive AI Strategy Session">Inquire about a strategy session</a></div>
 </div>
 <div class="head"><div><span class="eyebrow">Independent executive advisory · US &amp; UK</span><h2>Restaurant Enterprise AI Strategic Assessment.</h2></div><p class="prose">A four-week, CEO-sponsored engagement for restaurant, hospitality and foodservice enterprises. Michael works directly with executive leadership to evaluate AI readiness, investment economics, governance and organizational design. This is a personal professional engagement, separate from Bailiwick Ventures.</p></div>
 <div class="grid grid--3">
@@ -815,7 +823,31 @@ a.cell:hover .cell__go{color:var(--accent)}
 <div class="pipe__step"><span class="pipe__n">Week 04</span><span class="pipe__t">Recommendations</span><span class="pipe__d">Executive report and leadership presentation.</span></div>
 </div>
 <div class="prose" style="margin-top:36px"><h3>Executive deliverables</h3><p>A written, decision-ready Enterprise AI Strategic Assessment and Action Plan, presented to executive leadership or the board. The report translates departmental findings into specific recommendations and a sequenced path to execution.</p><ol><li><strong>Current-state assessment:</strong> departmental findings, AI initiative inventory, readiness scorecard and material dependencies.</li><li><strong>Opportunity portfolio:</strong> ranked use cases with business rationale, preliminary economics, risks and feasibility.</li><li><strong>Enterprise strategy:</strong> recommended priorities, leadership structure, decision rights and governance awareness requirements.</li><li><strong>Execution roadmap:</strong> immediate 30-, 60- and 90-day actions and a twelve-month sequence, with proposed accountable owners, milestones, resource needs, dependencies, success measures and decision gates.</li><li><strong>Executive decisions:</strong> specific approvals, funding and sponsorship required to initiate execution, including a CAIO mandate recommendation where justified.</li></ol><h3>Assessment, not implementation</h3><p>The engagement concludes with delivery and presentation of the assessment and strategy. Execution, pilot deployment, systems integration, vendor implementation and ongoing program management are not included. Governance awareness is embedded in the assessment; formal AI management system implementation, ISO/IEC 42001 readiness and compliance advisory may be separately scoped. This engagement is not a certification audit and does not confer certification.</p><p>The standard scope covers up to ten functions and 25 stakeholder interviews, subject to timely access. Independent technical audits and extensive fieldwork are outside the standard scope. Any relevant commercial interests or subsequent candidacy are disclosed and evaluated separately.</p><p>Additional engagement options include CEO and board advisory, executive workshops, and interim or fractional Chief AI Officer mandates.</p></div>
-<div class="btns"><a class="btn" href="mailto:mla@bailiwickventures.com?subject=Confidential%20Enterprise%20AI%20Assessment%20Inquiry">Request a confidential executive conversation</a><a class="btn btn--ghost" href="#/caio">Chief AI Officer profile</a><a class="btn btn--ghost" href="#/insights">Insights and publications</a></div>
+<div class="btns"><a class="btn" href="#/advisory#executive-inquiry" data-advisory-service="Restaurant Enterprise AI Strategic Assessment">Inquire about an assessment</a><a class="btn btn--ghost" href="#/caio">Chief AI Officer profile</a><a class="btn btn--ghost" href="#/insights">Insights and publications</a></div>
+<div class="advisory-form" id="executive-inquiry">
+  <span class="eyebrow">Contact Michael</span>
+  <h2>Let’s talk about your decision.</h2>
+  <p class="prose">Choose the engagement you’re considering and tell me what your team needs to decide. I’ll follow up by email.</p>
+  <form id="executive-advisory-form" method="post" action="https://formspree.io/f/xvkroaka">
+    <input type="hidden" name="_subject" value="MichaelAtkinson.me | Advisory inquiry">
+    <div class="advisory-form__fields">
+      <label class="advisory-form__wide">Service
+        <select name="service" id="advisory-service" required>
+          <option value="">Choose a service</option>
+          <option value="Executive AI Strategy Session">Executive AI Strategy Session (60 minutes)</option>
+          <option value="Restaurant Enterprise AI Strategic Assessment">Restaurant Enterprise AI Strategic Assessment (four weeks)</option>
+        </select>
+      </label>
+      <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Work email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label class="advisory-form__wide">Organization (optional) <input name="organization" autocomplete="organization" maxlength="150"></label>
+      <label class="advisory-form__wide">What decision does your team need to make? <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+    </div>
+    <p class="note">Please leave out confidential records and personal customer information.</p>
+    <div class="btns"><button class="btn" type="submit">Send inquiry</button></div>
+    <p class="advisory-form__status" id="advisory-form-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
 </div></section>
 
   <section class="section">
@@ -1244,7 +1276,7 @@ a.cell:hover .cell__go{color:var(--accent)}
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">Contact</span><h1 style="max-width:12ch">Start a conversation.</h1></div>
-        <p class="prose">Everything reaches the same inbox. Choosing a category below simply puts the useful questions in the message for you. Most inquiries receive a reply within two business days.</p>
+        <p class="prose">Everything reaches the same inbox. Use the advisory form for either AI engagement, or choose a category below to start an email. Most inquiries receive a reply within two business days.</p>
       </div>
 
       <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(28px,3.4vw,44px) 0;margin-bottom:clamp(40px,5vw,64px)">
@@ -1255,11 +1287,11 @@ a.cell:hover .cell__go{color:var(--accent)}
       </div>
 
       <div class="grid grid--2">
-        <a class="cell" href="mailto:mla@bailiwickventures.com?subject=Strategic%20advisory&body=The%20decision%20in%20front%20of%20us%3A%0A%0AWho%20owns%20it%3A%0A%0AWhat%20a%20good%20outcome%20looks%20like%3A%0A%0AOrganization%20and%20role%3A%0A">
+        <a class="cell" href="#/advisory#executive-inquiry">
           <span class="cell__k">01</span>
           <h4>Strategic advisory</h4>
-          <p>CEO strategy, AI governance, enterprise architecture, commercialization, capital formation, product strategy or board advisory.</p>
-          <span class="cell__go">mla@bailiwickventures.com →</span>
+          <p>Ask about a one-hour Executive AI Strategy Session or the four-week Restaurant Enterprise AI Strategic Assessment.</p>
+          <span class="cell__go">Open the advisory form →</span>
         </a>
         <a class="cell" href="mailto:mla@bailiwickventures.com?subject=Executive%20or%20in-residence%20role&body=The%20role%20or%20mandate%3A%0A%0AOrganization%3A%0A%0AWhat%20the%20vertical%20strategy%20needs%20to%20accomplish%3A%0A%0ATimeframe%3A%0A">
           <span class="cell__k">02</span>
@@ -1420,6 +1452,32 @@ function observe(){
 
 $("#yr").textContent = new Date().getFullYear();
 route();
+</script>
+<script>
+(() => {
+  const form = document.getElementById('executive-advisory-form');
+  const service = form.elements.namedItem('service');
+  const status = document.getElementById('advisory-form-status');
+  const submit = form.querySelector('button[type="submit"]');
+  document.querySelectorAll('[data-advisory-service]').forEach(link => link.addEventListener('click', () => {
+    service.value = link.dataset.advisoryService;
+  }));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = 'Sending your inquiry…';
+    try {
+      const response = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error('Unable to send');
+      form.reset();
+      status.textContent = 'Thanks. Michael will follow up by email.';
+    } catch {
+      status.textContent = 'Your inquiry could not be confirmed. Please try again or email mla@bailiwickventures.com.';
+    } finally { submit.disabled = false; }
+  });
+})();
 </script>
 </body>
 </html>
